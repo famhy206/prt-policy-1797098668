@@ -1,0 +1,11 @@
+name: triage
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions:
+  pull-requests: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "triage for PR ${{ github.event.pull_request.number }}"
